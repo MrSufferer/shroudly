@@ -1,14 +1,17 @@
 # Shroudly UI exploration — THROWAWAY
 
 Question: should private prize savings lead with a welcoming overview, a savings
-workspace, or a draw journal? Verdict: **pending user design review**. No variant
-has been selected or promoted. Related implementation issue: #15 (still open).
+workspace, or a draw journal? Verdict: **C — The draw journal**, selected by the
+user on 2026-10-16. The selected direction keeps the draw chronology beside the
+private position, with the position first on narrow screens. Production integration
+remains separate pending the Midnight stack work. Related implementation issue:
+#15 (still open).
 
 Branch: `prototype/shroudly-ui-directions`, based on `efae563`.
 Worktree: `/private/tmp/shroudly-ui-prototype`.
 
 From this worktree, run `pnpm prototype:ui`. It opens
-<http://127.0.0.1:4173/?variant=A>. First use on another checkout requires the
+<http://127.0.0.1:4173/?variant=C>. First use on another checkout requires the
 repository's normal `pnpm install --frozen-lockfile`.
 
 | URL | Question tested | Trade-off |
@@ -78,5 +81,5 @@ below for publication if authorized:
 > Throwaway UI prototype: branch `prototype/shroudly-ui-directions`. Compare
 > `/?variant=A|B|C` with `pnpm prototype:ui`. Three structural directions and
 > simulated recovery, capacity, pending sponsorship, backup, prover, and claim
-> states. Design verdict pending user review; this does not complete #15 or
+> states. C — The draw journal — was selected by the user; this does not complete #15 or
 > qualify the Midnight stack. Primary source and screenshots are on the branch.

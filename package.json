@@ -24,7 +24,7 @@
     "midnight:test": "pnpm --filter @shroudly/web test && pnpm --filter @shroudly/contracts test && pnpm test:midnight-deploy",
     "render:stage7": "node scripts/deploy-render-stage7.mjs",
     "midnight:check": "pnpm midnight:profile && pnpm midnight:compile:keys && pnpm midnight:profile && pnpm midnight:test",
-    "prototype:ui": "pnpm --filter @shroudly/web dev --host 127.0.0.1 --port 4173 --strictPort --open /?variant=A"
+    "prototype:ui": "pnpm --filter @shroudly/web dev --host 127.0.0.1 --port 4173 --strictPort --open /?variant=C"
   },
   "engines": {
     "node": ">=22"
