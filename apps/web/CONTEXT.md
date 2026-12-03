@@ -28,6 +28,14 @@ _Avoid_: Wallet identity, custodial wallet account, identity proof
 A monotonically versioned Private-State Backup update. Only the current generation may be replaced; stale uploads are rejected and another device requires an explicit restore or handoff.
 _Avoid_: Last-write-wins backup, automatic state merge, concurrent wallet state
 
+**Participant State Handoff**:
+An explicit transfer of permission to change a participant's private state from one tab or device to another after unresolved actions have been reconciled. The receiving session must establish current state before acting; merely closing the previous session does not establish a safe handoff.
+_Avoid_: Automatic takeover, concurrent wallet writer, backup merge
+
+**Outdated Remote Backup**:
+A remotely stored Private-State Backup that precedes the participant's current verified local state. Its age does not invalidate current local state, but restoring it requires reconciliation before affected actions can resume.
+_Avoid_: Lost private state, current recovery copy, verified restore
+
 **Backup Deletion**:
 Removal of a Backup Account and its live ciphertext on participant request. Provider backup copies expire under the documented retention schedule, while public ledger activity cannot be deleted.
 _Avoid_: Login disablement, immediate total erasure, ledger deletion
@@ -59,3 +67,14 @@ _Avoid_: Wallet analytics, transaction replay log, user tracing
 **Supported Experience**:
 The pinned desktop Chromium, Midnight wallet, network, and version combination for which the Operator publishes passing Automated Preprod Journey and Supported Wallet Journey evidence. Other browsers, mobile devices, and wallets remain unsupported until equivalent evidence exists.
 _Avoid_: Compatible wallet, works in any browser
+
+**Session Lock**:
+The participant-visible end of access to decrypted Participant Private State in
+the current application session. Encrypted saved state and unresolved actions
+remain available for a later unlock and reconciliation.
+_Avoid_: Disconnect and forget, delete recovery, hide values
+
+**Hide Values**:
+A display control that conceals private amounts on the participant's screen
+without ending the unlocked session or changing financial state.
+_Avoid_: Session lock, encryption, anonymous mode

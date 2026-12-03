@@ -24,6 +24,22 @@ _Avoid_: Lottery, jackpot draw
 The average Principal a participant holds throughout a Prize Draw, used to determine eligibility and selection weight. It accrues from confirmed contribution until confirmed withdrawal; weight already accrued during a draw remains valid without locking Principal.
 _Avoid_: Snapshot balance, ticket count, stake weight
 
+**Draw Interval**:
+A fixed UTC period over which one Prize Draw's selection weights are computed independently. Principal that remains outstanding carries into each subsequent Draw Interval without participant action.
+_Avoid_: Epoch, round, snapshot window
+
+**Unresolved Interval**:
+A closed Draw Interval whose Prize Draw has been neither finalized nor cancelled. Its weights remain valid, and it never prevents a safe Principal withdrawal.
+_Avoid_: Pending draw, backlog lock, stuck draw
+
+**Unattended Selection**:
+Selection that completes with no participant action and no operator-held participant secrets, while keeping balances, weights, and ownership private.
+_Avoid_: Automatic draw, operator-computed selection, check-in draw
+
+**Participant Identity**:
+A deployment-scoped cryptographic participant credential preserved across that participant's notes, reloads, recovery, and transfers. The Contribution Bound applies to this identity. A fresh independent credential is a different identity; this does not establish a unique person or wallet account. A wallet-extension discovery name is not a Participant Identity.
+_Avoid_: Verified person, wallet extension ID, one person one account
+
 **Participant Private State**:
 Secret witness material controlled by a participant and required to prove private actions; it is not public ledger state and is not recoverable by the Operator.
 _Avoid_: Account record, server wallet state, operator escrow
@@ -61,7 +77,7 @@ Assets segregated to cover claimable and rolled Prizes. On Preprod it starts wit
 _Avoid_: Principal surplus, operator balance, unbacked yield
 
 **Contribution Bound**:
-The per-participant Principal range accepted on Preprod: at least 1 `tMIX` and at most 1,000 `tMIX`. Mainnet bounds remain a launch-gated decision tied to the reviewed asset, strategy capacity, and Canary Launch.
+The maximum total outstanding Principal accepted for one stable participant identity within a Preprod deployment: 1,000 `tMIX`. New contributions require at least 1 `tMIX`; withdrawals may leave any nonnegative remainder and restore capacity. This is not a per-person limit. Mainnet bounds remain a launch-gated decision tied to the reviewed asset, strategy capacity, and Canary Launch.
 _Avoid_: Wallet balance limit, universal production cap, ticket purchase
 
 **Solvency Invariant**:
@@ -81,7 +97,7 @@ An independently audited Midnight-native mechanism that returns yield in the Mai
 _Avoid_: Simulated Yield, operator-funded Prize, assumed APY
 
 **Claim Window**:
-The published bounded period in which a selected participant may privately prove entitlement to a Prize: sixty minutes on Preprod and thirty days on Mainnet.
+The published period in which a selected participant may privately prove entitlement to a Prize: sixty minutes from finalized selection on Preprod, extended only by an enforced settlement pause that prevents that claim. The existing Mainnet nominal period is thirty days; this Preprod timing refinement does not qualify a Mainnet implementation.
 _Avoid_: Operator grace period, discretionary deadline
 
 **Winning Commitment**:

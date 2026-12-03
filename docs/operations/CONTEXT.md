@@ -52,6 +52,10 @@ _Avoid_: Free transaction, gasless transaction
 A stateless online service that validates the Sponsorship Policy and may attach DUST with a capped hot credential. It has no Principal, Prize, governance, emergency, or randomness authority. A short timeout or rejection returns the unchanged action to the participant-funded DUST path rather than blocking it.
 _Avoid_: Relayer wallet, admin backend, custody service
 
+**Chain Data Proxy**:
+A read-only relay that forwards browser requests for indexer and node data to the hosted chain data provider and holds the provider's access token so it never reaches the browser. It serves only reads before a wallet connects and public contract-state reads; once connected, participant reads use the chain endpoints the wallet supplies. Its provider quota is kept apart from the one the Sponsor Service and Automation Service use. It cannot sign, submit, or alter transactions, and it holds no Principal, Prize, governance, emergency, or randomness authority. If it fails, the interface goes stale; outcomes do not change.
+_Avoid_: Backend node, indexer, RPC gateway with write access
+
 **Automation Service**:
 An unprivileged caller that observes public deadlines and requests permitted draw or maintenance actions. It runs through scheduled or manually dispatched GitHub Actions on Preprod and an always-on paid Render worker on Mainnet. Correctness cannot depend on it being the only caller.
 _Avoid_: Settlement authority, draw operator, trusted worker

@@ -13,3 +13,7 @@ Use separate shielded asset and faucet, pool accounting, randomness, and yield-a
 ## Consequences
 
 Deployment evidence must snapshot every dependency identifier and source hash observed in the tested Vercel Hosting Configuration. Replacing an economic dependency follows the opt-in migration decision rather than silently changing an existing pool.
+
+## Conditional feasibility experiment — 2026-10-16
+
+The confirmed stack review prefers testing co-located pool, randomness verification and Simulated Yield accounting with source modules, while separating the asset only if custody can be enforced. This is an experiment, not a superseding topology decision. Keep this ADR accepted until a viable pinned-runtime result and authority/upgrade review justify replacement; retain opt-in migration. Backend trust, SDK batching and module imports cannot replace contract-enforced dependencies. See `docs/midnight-stack-review.md` and issue #3.
